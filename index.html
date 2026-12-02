@@ -2,6 +2,17 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
+  <script>
+    /* 홈 화면 아이콘(?start=1 또는 standalone) 실행 시 화면 렌더링 0.00초 즉시 차단 및 인포크 다이렉트 직행 */
+    (function () {
+      var s = location.search;
+      var isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      if (s.indexOf("start=1") !== -1 || isStandalone) {
+        document.documentElement.style.display = "none";
+        location.replace("https://link.inpock.co.kr/noid");
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>쿠팡추천템 · 홈 화면 바로가기</title>
   <meta name="description" content="카톡으로 받은 링크로 '쿠팡추천템' 홈 화면 아이콘을 버튼 한 번(원터치)으로 추가하는 안내. 앱 설치·파일 다운로드·권한 요청 없음." />
@@ -320,28 +331,9 @@
         }, 1200);
       }
 
-      /* 홈 화면 아이콘으로 열렸으면(start_url ?start=1 또는 standalone) 안내 화면 없이 바로 이동.
-         일반 방문에서는 절대 자동 이동하지 않습니다. */
+      /* 홈 화면 아이콘으로 열렸으면(start_url ?start=1 또는 standalone) 안내 화면 없이 즉시 이동 */
       if (START || isStandalone) {
-        if (isAndroid) {
-          if (isKakao) {
-            try { location.replace(kakaoExternalUrl()); } catch (e) { }
-            setTimeout(function () {
-              if (document.visibilityState === "visible") location.replace(TARGET);
-            }, 1500);
-          } else if (isStandalone) {
-            /* PWA 껍데기로 열린 경우에만 크롬 일반 탭으로 전환 */
-            location.replace(inpockIntent());
-            setTimeout(function () {
-              if (document.visibilityState === "visible") location.replace(TARGET);
-            }, 1500);
-          } else {
-            /* 삼성 인터넷 단축아이콘처럼 이미 일반 탭이면 바로 이동 */
-            location.replace(TARGET);
-          }
-        } else {
-          location.replace(TARGET);
-        }
+        location.replace(TARGET);
         return;
       }
 
