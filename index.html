@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>쿠팡추천템 · 홈 화면 바로가기</title>
+  <meta name="description" content="카톡으로 받은 링크로 '쿠팡추천템' 홈 화면 아이콘을 버튼 한 번(원터치)으로 추가하는 안내. 앱 설치·파일 다운로드·권한 요청 없음." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+    html { background: #FFF9F0; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: #FFF9F0;
+      color: #191f28;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .page {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 34px 18px 40px;
+      box-sizing: border-box;
+    }
+
+    /* ---------- hero ---------- */
+    .hero { text-align: center; }
+    .app-icon {
+      width: 92px; height: 92px; border-radius: 22px;
+      box-shadow: 0 8px 20px rgba(160, 90, 30, .18);
+      display: block; margin: 0 auto 18px;
+    }
+    h1 {
+      font-size: 25px; line-height: 1.34; margin: 0 0 12px;
+      letter-spacing: -0.4px; color: #1c1a18;
+    }
+    .lede {
+      font-size: 15px; line-height: 1.6; color: #6b6259;
+      margin: 0 0 22px;
+    }
+
+    /* ---------- 안심 문구 ---------- */
+    .assure {
+      background: #fff; border: 1px solid #ffe2c9; border-radius: 18px;
+      padding: 16px 16px 15px; text-align: left;
+    }
+    .assure-top { display: flex; gap: 12px; align-items: flex-start; }
+    .assure-badge {
+      flex: none; background: #FFF1E2; color: #C0520A;
+      font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px;
+      padding: 7px 11px; border-radius: 999px; line-height: 1;
+      margin-top: 2px; white-space: nowrap;
+    }
+    .assure p { margin: 0; font-size: 13.5px; line-height: 1.62; color: #4e453d; }
+    .assure strong { color: #1c1a18; font-weight: 800; }
+    .assure p + p { margin-top: 6px; }
+
+    /* ---------- 원터치 메인 ---------- */
+    .onetouch { margin: 18px 0 4px; text-align: center; }
+    .btn-onetouch {
+      display: block; width: 100%; box-sizing: border-box;
+      background: #F37021; color: #fff; border: 0; cursor: pointer;
+      font: inherit; font-size: 18.5px; font-weight: 800; letter-spacing: -0.3px;
+      padding: 21px 16px; border-radius: 18px; text-align: center;
+      text-decoration: none; line-height: 1.3;
+      box-shadow: 0 10px 22px rgba(243, 112, 33, .30);
+    }
+    .btn-onetouch:active { background: #d95f12; }
+    .onetouch-sub {
+      margin: 11px 2px 0; font-size: 13px; line-height: 1.55; color: #8a7f74;
+    }
+    .onetouch-sub b { color: #C0520A; font-weight: 800; }
+    .onetouch-alert {
+      margin: 12px 0 0; background: #FFF8F0; border: 1px dashed #f3cda6;
+      border-radius: 12px; padding: 11px 13px; text-align: left;
+      font-size: 13px; line-height: 1.55; color: #8a5a33;
+    }
+    .onetouch-alert b { color: #C0520A; }
+
+    /* 카톡 인앱 안내 */
+    .kakao-note {
+      margin: 0 0 12px; background: #fff; border: 1px solid #ffe2c9;
+      border-radius: 14px; padding: 13px 14px; text-align: left;
+      font-size: 13.5px; line-height: 1.6; color: #4e453d;
+    }
+    .kakao-note b { color: #C0520A; font-weight: 800; }
+
+    /* ---------- 가이드(수동 안내) ---------- */
+    .guide {
+      background: #fff; border-radius: 20px; padding: 12px 15px;
+      box-shadow: 0 10px 26px rgba(150, 100, 50, .07);
+      margin: 16px 0 16px;
+    }
+    .guide.is-open { padding: 15px 16px 8px; }
+    .guide-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px 10px; flex-wrap: wrap;
+    }
+    .chip {
+      background: #F37021; color: #fff; font-size: 12.5px; font-weight: 800;
+      padding: 7px 12px; border-radius: 999px; letter-spacing: -0.2px;
+    }
+    .link-btn {
+      background: none; border: 0; padding: 5px 2px; cursor: pointer;
+      font: inherit; font-size: 12.5px; font-weight: 700; color: #8a7f74;
+      text-decoration: underline; text-underline-offset: 3px; margin-left: auto;
+    }
+    .link-btn:active { color: #F37021; }
+    .manual-note {
+      margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #8a5a33;
+      background: #FFF8F0; border-radius: 12px; padding: 11px 13px;
+    }
+    .tabs-label {
+      margin: 12px 0 0; font-size: 12px; font-weight: 800;
+      letter-spacing: .2px; color: #b3a89c;
+    }
+    .tabs {
+      display: flex; gap: 7px; flex-wrap: wrap;
+      padding: 8px 0 4px; border-bottom: 1px dashed #f0e4d6;
+    }
+    .tab {
+      border: 1.5px solid #ecdfd0; background: #fffdfa; color: #6b6259;
+      font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -0.2px;
+      padding: 8px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .tab[aria-selected="true"] {
+      border-color: #F37021; background: #FFF1E2; color: #C0520A;
+    }
+    .steps { list-style: none; margin: 6px 0 0; padding: 0; }
+    .step { display: flex; gap: 13px; padding: 13px 0; }
+    .step + .step { border-top: 1px solid #f6efe6; }
+    .step-num {
+      flex: none; width: 32px; height: 32px; border-radius: 50%;
+      background: #F37021; color: #fff; font-weight: 800; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    .step-body { min-width: 0; }
+    .step-title {
+      font-size: 16.5px; font-weight: 800; letter-spacing: -0.3px;
+      line-height: 1.4; margin: 0 0 4px; color: #1c1a18;
+    }
+    .step-title .key {
+      color: #C0520A; background: #FFF1E2; border-radius: 6px;
+      padding: 0 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    }
+    .step-desc { font-size: 13.5px; line-height: 1.6; color: #6b6259; margin: 0; }
+    .step-btn {
+      display: inline-block; margin-top: 9px; background: #F37021; color: #fff;
+      text-decoration: none; font-size: 15px; font-weight: 800;
+      padding: 12px 18px; border-radius: 12px;
+    }
+    .guide-note {
+      background: #FFF8F0; border-radius: 12px; margin: 4px 0 14px;
+      padding: 11px 13px; font-size: 13px; line-height: 1.55; color: #8a5a33;
+    }
+    .guide-note b { color: #C0520A; }
+
+    /* ---------- CTA ---------- */
+    .btn-main {
+      display: block; text-align: center; text-decoration: none;
+      background: #fff; color: #C0520A; border: 1.5px solid #f3cda6;
+      font-size: 16.5px; font-weight: 800;
+      padding: 17px 16px; border-radius: 16px; letter-spacing: -0.3px;
+    }
+    .btn-main:active { background: #fff3e6; }
+
+    /* ---------- 하단 안심 ---------- */
+    .assure-bottom { margin-top: 16px; padding: 16px; }
+    .assure-title { font-size: 14px; font-weight: 800; color: #1c1a18; margin: 0 0 9px !important; }
+    .assure-bottom ul { margin: 0; padding: 0; list-style: none; }
+    .assure-bottom li {
+      font-size: 13.5px; line-height: 1.55; color: #4e453d;
+      padding-left: 20px; position: relative; margin-bottom: 5px;
+    }
+    .assure-bottom li::before {
+      content: "✓"; position: absolute; left: 3px; top: 0;
+      color: #F37021; font-weight: 800;
+    }
+    .assure-foot {
+      margin: 10px 0 0 !important; font-size: 12.5px !important;
+      color: #8a8078 !important; line-height: 1.55;
+    }
+
+    footer {
+      text-align: center; font-size: 12px; color: #b3a89c;
+      margin-top: 26px; letter-spacing: .2px;
+    }
+
+    @media (min-width: 620px) {
+      .page { padding: 56px 24px 64px; max-width: 600px; }
+      h1 { font-size: 32px; }
+      .lede { font-size: 16.5px; }
+      .guide { padding: 20px 22px 12px; }
+      .step-title { font-size: 18px; }
+      .step-desc { font-size: 14.5px; }
+      .btn-onetouch { font-size: 20px; padding: 23px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <img class="app-icon" src="./icon-512.png" alt="쿠팡추천템 아이콘" width="92" height="92" />
+      <h1>화면에 '쿠팡추천템' 아이콘<br />바로 꺼내 두기</h1>
+      <p class="lede">버튼 한 번만 누르면 카톡 안 들어가고도<br />폰 화면에서 바로 최저가를 볼 수 있어요.</p>
+    </header>
+
+    <!-- 상단 안심 문구 -->
+    <div class="assure assure-top" role="note">
+      <span class="assure-badge">앱 설치 아님</span>
+      <p><strong>파일 다운로드도, 앱 설치도 없습니다.</strong> 브라우저 기본 <strong>'홈 화면 바로가기'</strong>만 만드는 방식이에요.<br />
+      개인정보·연락처·사진·위치·알림 권한을 <strong>하나도 요청하지 않습니다.</strong></p>
+    </div>
+
+    <!-- 원터치 메인 -->
+    <section class="onetouch" id="onetouch" aria-label="홈 화면에 아이콘 추가">
+      <button type="button" class="btn-onetouch" id="btn-install">📲 홈 화면에 아이콘 추가하기</button>
+      <p class="onetouch-sub" id="onetouch-sub">이 버튼 <b>한 번</b>이면 끝나요. 앱 설치가 아니라 홈 화면 바로가기(아이콘)를 만드는 거예요.</p>
+      <p class="onetouch-alert" id="onetouch-alert" hidden></p>
+    </section>
+
+    <!-- 카톡 인앱에서는 브라우저로 먼저 넘깁니다 -->
+    <section class="onetouch" id="kakao-zone" aria-label="카톡 안내" hidden>
+      <p class="kakao-note" id="kakao-note"></p>
+      <a class="btn-onetouch" id="btn-chrome" href="#">크롬으로 열기 (1단계)</a>
+      <p class="onetouch-sub">크롬에서 열리면 <b>[📲 홈 화면에 아이콘 추가하기]</b> 버튼 하나로 끝나요.</p>
+    </section>
+
+    <!-- 수동 안내 (원터치가 안 될 때) -->
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="guide-head">
+        <span class="chip" id="device-chip">지금 기기 확인 중…</span>
+        <button type="button" class="link-btn" id="btn-others" aria-expanded="false" aria-controls="manual-wrap">원터치가 안 될 때 · 수동 방법 보기 ▾</button>
+      </div>
+      <h2 id="guide-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">기기별 홈 화면 바로가기 방법</h2>
+      <div id="manual-wrap" hidden>
+        <p class="manual-note" id="manual-note"></p>
+        <p class="tabs-label">다른 기기 안내</p>
+        <div class="tabs" id="device-tabs" role="tablist" aria-label="다른 기기 안내"></div>
+        <ol class="steps" id="steps"></ol>
+        <p class="guide-note" id="guide-note" hidden></p>
+      </div>
+    </section>
+
+    <a class="btn-main" id="cta" href="https://link.inpock.co.kr/noid">지금 바로 핫딜 보러 가기 →</a>
+
+    <!-- 하단 안심 문구 -->
+    <div class="assure assure-bottom" role="note">
+      <p class="assure-title">이런 건 하지 않아요</p>
+      <ul>
+        <li>앱(APK) 설치·파일 다운로드 없음</li>
+        <li>연락처·사진·위치·알림 권한 요청 없음</li>
+        <li>광고 추적·쿠키·외부 스크립트 없음</li>
+      </ul>
+      <p class="assure-foot">홈 화면에 즐겨찾기 한 줄을 놓는 게 전부예요. 마음에 안 들면 아이콘을 길게 눌러 언제든 지울 수 있습니다.</p>
+    </div>
+
+    <footer>쿠팡추천템 · 인포크 핫딜 모음</footer>
+  </div>
+
+  <script>
+    /* =========================================================
+       쿠팡추천템 홈 화면 바로가기 안내
+       - 메인 동작: [📲 홈 화면에 아이콘 추가하기] 원터치(beforeinstallprompt)
+       - 보조: 원터치가 안 되는 환경(iOS Safari 등)에서만 수동 메뉴 안내
+       - 외부 스크립트/CDN/분석/쿠키/권한 요청 0건, 내부 참조는 모두 상대경로(./)
+       ========================================================= */
+    (function () {
+      "use strict";
+
+      var TARGET = "https://link.inpock.co.kr/noid";
+
+      var ua = (navigator.userAgent || "").toLowerCase();
+      var isAndroid = ua.indexOf("android") > -1;
+      var isIOS = /iphone|ipad|ipod/.test(ua) || (ua.indexOf("macintosh") > -1 && "ontouchend" in document);
+      var isKakao = ua.indexOf("kakaotalk") > -1;
+      var isSamsung = ua.indexOf("samsungbrowser") > -1;
+      var isWindows = ua.indexOf("windows") > -1;
+      var isMac = ua.indexOf("macintosh") > -1 || ua.indexOf("mac os x") > -1;
+
+      var isStandalone = false;
+      try {
+        isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          navigator.standalone === true;
+      } catch (e) { }
+      var START = false;
+      try { START = new URLSearchParams(location.search).get("start") === "1"; } catch (e) { }
+
+      /* 인포크를 크롬 일반 탭으로 열기 (PWA 껍데기 벗어나기) */
+      function inpockIntent() {
+        return "intent://link.inpock.co.kr/noid#Intent;scheme=https;package=com.android.chrome;" +
+          "S.browser_fallback_url=" + encodeURIComponent(TARGET) + ";end";
+      }
+      /* 지금 페이지를 크롬으로 열기 (카톡 인앱 탈출) */
+      function pageIntent() {
+        var host = location.host + location.pathname + location.search;
+        return "intent://" + host + "#Intent;scheme=" + location.protocol.replace(":", "") +
+          ";package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+      }
+
+      /* 홈 화면 아이콘으로 열렸으면(start_url ?start=1 또는 standalone) 안내 화면 없이 바로 이동.
+         일반 방문에서는 절대 자동 이동하지 않습니다. */
+      if (START || isStandalone) {
+        if (isAndroid) {
+          location.replace(inpockIntent());
+          setTimeout(function () {
+            if (document.visibilityState === "visible") location.replace(TARGET);
+          }, 1500);
+        } else {
+          location.replace(TARGET);
+        }
+        return;
+      }
+
+      /* 서비스워커 등록 — 원터치(설치 프롬프트) 요건. 캐시·오프라인 저장은 하지 않습니다. */
+      if ("serviceWorker" in navigator) {
+        try { navigator.serviceWorker.register("./sw.js").catch(function () { }); } catch (e) { }
+      }
+
+      var GUIDES = {
+        android_chrome: {
+          chip: "안드로이드 폰 · 크롬",
+          tab: "안드로이드 크롬",
+          steps: [
+            { t: "오른쪽 위 <span class='key'>⋮</span> → <span class='key'>[홈 화면에 추가]</span>",
+              d: "크롬 주소창 오른쪽 위의 점 3개(⋮)를 누르고, 목록에서 [홈 화면에 추가]를 찾아 눌러 주세요." },
+            { t: "뜨는 창에서 <span class='key'>[추가]</span> → 끝!",
+              d: "이름이 '쿠팡추천템'으로 채워져 있어요. [추가]만 누르면 홈 화면에 아이콘이 생깁니다." }
+          ]
+        },
+        galaxy_samsung: {
+          chip: "갤럭시 · 삼성 인터넷",
+          tab: "갤럭시 삼성 인터넷",
+          steps: [
+            { t: "하단 <span class='key'>≡</span> → <span class='key'>[현재 페이지 추가]</span>",
+              d: "삼성 인터넷 화면 맨 아래 오른쪽의 ≡(더보기)를 누르고 [현재 페이지 추가]를 눌러 주세요." },
+            { t: "<span class='key'>[홈 화면]</span> → 끝!",
+              d: "이어서 뜨는 목록에서 [홈 화면]을 누르면 갤럭시 홈 화면에 아이콘이 추가됩니다." }
+          ]
+        },
+        ios_safari: {
+          chip: "아이폰 · 사파리",
+          tab: "아이폰 사파리",
+          steps: [
+            { t: "아래 <span class='key'>공유(□↑)</span> → <span class='key'>[홈 화면에 추가]</span>",
+              d: "사파리 화면 아래 가운데의 공유 버튼을 누르고, 목록을 살짝 내려 [홈 화면에 추가]를 눌러 주세요." },
+            { t: "오른쪽 위 <span class='key'>[추가]</span> → 끝!",
+              d: "오른쪽 위 [추가]를 누르면 아이폰 홈 화면에 아이콘이 생깁니다." }
+          ]
+        },
+        windows_pc: {
+          chip: "윈도우 PC · 크롬/엣지",
+          tab: "윈도우 PC",
+          steps: [
+            { t: "오른쪽 위 <span class='key'>⋮</span> → <span class='key'>[전송, 저장 및 공유]</span> → <span class='key'>[바로가기 만들기]</span>",
+              d: "크롬이면 주소창 오른쪽 설치 아이콘을 눌러도 같은 창이 열려요. 엣지(⋯)는 [앱] → [이 사이트를 앱으로 설치]입니다." },
+            { t: "<span class='key'>[만들기]</span> → 바탕화면에 아이콘 완성!",
+              d: "바탕화면에 '쿠팡추천템' 바로가기가 생깁니다. 더블클릭하면 기본 브라우저로 핫딜이 열려요." }
+          ]
+        },
+        mac_pc: {
+          chip: "맥 · 사파리/크롬",
+          tab: "맥 (Mac)",
+          steps: [
+            { t: "상단 메뉴 <span class='key'>[파일]</span> → <span class='key'>[Dock에 추가]</span>",
+              d: "사파리 상단 메뉴 막대에서 [파일]을 눌러 [Dock에 추가]를 선택해 주세요. 크롬은 ⋮ → [전송, 저장 및 공유] → [바로가기 만들기]입니다." },
+            { t: "Dock에 아이콘이 <span class='key'>쏙!</span>",
+              d: "화면 아래 Dock에 '쿠팡추천템' 아이콘이 생깁니다. 한 번 누르면 바로 핫딜이 열려요." }
+          ]
+        }
+      };
+
+      var ORDER = ["android_chrome", "galaxy_samsung", "ios_safari", "windows_pc", "mac_pc"];
+
+      /* 카톡 인앱에서는 브라우저로 넘기는 안내가 먼저 필요합니다. */
+      var KAKAO_NOTE = {
+        android: "지금 <b>카톡 안에서</b> 열렸어요. 카톡 안에서는 원터치가 안 되니 <b>[크롬으로 열기]</b>를 먼저 눌러 주세요.",
+        ios: "지금 <b>카톡 안에서</b> 열렸어요. 오른쪽 아래 <b>⋯(또는 공유) → [Safari로 열기]</b>를 먼저 눌러 주세요."
+      };
+
+      function detect() {
+        var forced = "";
+        try { forced = new URLSearchParams(location.search).get("device") || ""; } catch (e) { }
+        if (forced && GUIDES[forced]) return { key: forced, kakao: false };
+        if (forced === "android_kakao") return { key: "android_chrome", kakao: true };
+        if (forced === "ios_kakao") return { key: "ios_safari", kakao: true };
+
+        if (isKakao && isAndroid) return { key: "android_chrome", kakao: true };
+        if (isKakao && isIOS) return { key: "ios_safari", kakao: true };
+        if (isIOS) return { key: "ios_safari", kakao: false };
+        if (isSamsung) return { key: "galaxy_samsung", kakao: false };
+        if (isAndroid) return { key: "android_chrome", kakao: false };
+        if (isWindows) return { key: "windows_pc", kakao: false };
+        if (isMac) return { key: "mac_pc", kakao: false };
+        return { key: "android_chrome", kakao: false };
+      }
+
+      var stepsEl = document.getElementById("steps");
+      var noteEl = document.getElementById("guide-note");
+      var chipEl = document.getElementById("device-chip");
+      var tabsEl = document.getElementById("device-tabs");
+      var btnOthers = document.getElementById("btn-others");
+      var manualWrap = document.getElementById("manual-wrap");
+      var manualNote = document.getElementById("manual-note");
+      var onetouch = document.getElementById("onetouch");
+      var installBtn = document.getElementById("btn-install");
+      var installSub = document.getElementById("onetouch-sub");
+      var alertEl = document.getElementById("onetouch-alert");
+      var kakaoZone = document.getElementById("kakao-zone");
+      var kakaoNote = document.getElementById("kakao-note");
+      var btnChrome = document.getElementById("btn-chrome");
+      var current = detect();
+
+      var MANUAL_NOTE = {
+        default: "원터치 버튼이 안 뜰 때 쓰는 방법이에요. 아래에서 지금 기기에 맞는 순서를 보세요.",
+        ios: "아이폰·사파리는 자동 추가 버튼이 없어요. 아래 <b>2단계</b>만 그대로 눌러 주세요.",
+        kakao: "먼저 브라우저(크롬/Safari)로 연 뒤, 아래 순서대로 해 주세요."
+      };
+
+      function render(key, kakao) {
+        var g = GUIDES[key];
+        chipEl.textContent = g.chip;
+
+        var html = "";
+        if (kakao && KAKAO_NOTE[key === "ios_safari" ? "ios" : "android"]) {
+          html += "<li class='step'><span class='step-num'>!</span><span class='step-body'>" +
+            "<p class='step-title'>먼저 <span class='key'>" + (key === "ios_safari" ? "[Safari로 열기]" : "[크롬으로 열기]") + "</span></p>" +
+            "<p class='step-desc'>" + (key === "ios_safari"
+              ? "카톡 화면 오른쪽 아래 ⋯(또는 공유)를 누르고 [Safari로 열기]를 선택해 주세요."
+              : "카톡 화면 오른쪽 아래 ⋯를 누르고 [다른 브라우저로 열기] → [Chrome]을 선택해 주세요.") + "</p>" +
+            (key === "android_chrome"
+              ? "<a class='step-btn' href='" + pageIntent() + "'>크롬으로 열기</a>"
+              : "") +
+            "</span></li>";
+        }
+
+        g.steps.forEach(function (s, i) {
+          html += "<li class='step'><span class='step-num'>" + (i + 1) + "</span><span class='step-body'>" +
+            "<p class='step-title'>" + s.t + "</p>" +
+            "<p class='step-desc'>" + s.d + "</p></span></li>";
+        });
+        stepsEl.innerHTML = html;
+
+        if (kakao && key === "ios_safari") {
+          noteEl.hidden = false;
+          noteEl.innerHTML = KAKAO_NOTE.ios;
+        } else {
+          noteEl.hidden = true;
+        }
+
+        Array.prototype.forEach.call(tabsEl.querySelectorAll(".tab"), function (b) {
+          b.setAttribute("aria-selected", b.getAttribute("data-key") === key ? "true" : "false");
+        });
+      }
+
+      function setManual(open) {
+        manualWrap.hidden = !open;
+        document.querySelector(".guide").classList.toggle("is-open", open);
+        btnOthers.setAttribute("aria-expanded", open ? "true" : "false");
+        btnOthers.innerHTML = open ? "수동 방법 접기 ▴" : "원터치가 안 될 때 · 수동 방법 보기 ▾";
+      }
+
+      ORDER.forEach(function (key) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab";
+        b.setAttribute("role", "tab");
+        b.setAttribute("data-key", key);
+        b.setAttribute("aria-selected", "false");
+        b.textContent = GUIDES[key].tab;
+        b.addEventListener("click", function () {
+          current = { key: key, kakao: false };
+          render(key, false);
+          manualNote.innerHTML = key === "ios_safari" ? MANUAL_NOTE.ios : MANUAL_NOTE.default;
+        });
+        tabsEl.appendChild(b);
+      });
+
+      btnOthers.addEventListener("click", function () {
+        setManual(manualWrap.hidden);
+      });
+
+      /* ---------- 원터치(beforeinstallprompt) ---------- */
+      var deferredPrompt = null;
+      var installed = false;
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        alertEl.hidden = true;
+      });
+
+      window.addEventListener("appinstalled", function () {
+        installed = true;
+        installBtn.textContent = "✅ 홈 화면에 추가 완료";
+        installSub.innerHTML = "이제 폰 홈 화면의 <b>'쿠팡추천템'</b> 아이콘을 누르면 바로 핫딜이 열려요.";
+      });
+
+      installBtn.addEventListener("click", function () {
+        if (installed) { location.href = TARGET; return; }
+        if (!deferredPrompt) {
+          alertEl.hidden = false;
+          alertEl.innerHTML = "지금 쓰시는 브라우저는 자동 추가가 안 돼요. 아래 <b>수동 방법</b>으로 2번만 눌러 주세요.";
+          setManual(true);
+          try { manualWrap.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { }
+          return;
+        }
+        try {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function (res) {
+            deferredPrompt = null;
+            if (res && res.outcome === "accepted") {
+              installBtn.textContent = "✅ 홈 화면에 추가 완료";
+              installSub.innerHTML = "잠시 후 핫딜 화면으로 이동합니다.";
+              setTimeout(function () { location.href = TARGET; }, 1400);
+            } else {
+              alertEl.hidden = false;
+              alertEl.innerHTML = "추가를 취소하셨어요. 위 버튼을 다시 누르거나 <b>수동 방법</b>을 써 주세요.";
+              setManual(true);
+            }
+          }).catch(function () {
+            alertEl.hidden = false;
+            alertEl.innerHTML = "추가 창을 여는 데 문제가 있었어요. <b>수동 방법</b>으로 2번만 눌러 주세요.";
+            setManual(true);
+          });
+        } catch (e) {
+          alertEl.hidden = false;
+          alertEl.innerHTML = "추가 창을 여는 데 문제가 있었어요. <b>수동 방법</b>으로 2번만 눌러 주세요.";
+          setManual(true);
+        }
+      });
+
+      /* ---------- 화면 상태 배치 ---------- */
+      var iosLike = current.key === "ios_safari";
+
+      if (current.kakao) {
+        onetouch.hidden = true;
+        kakaoZone.hidden = false;
+        kakaoNote.innerHTML = KAKAO_NOTE[iosLike ? "ios" : "android"];
+        if (iosLike) {
+          btnChrome.hidden = true;
+          manualNote.innerHTML = MANUAL_NOTE.kakao;
+          setManual(true);
+        } else {
+          btnChrome.hidden = false;
+          btnChrome.setAttribute("href", pageIntent());
+          manualNote.innerHTML = MANUAL_NOTE.kakao;
+          setManual(false);
+        }
+      } else if (iosLike) {
+        onetouch.hidden = true;
+        kakaoZone.hidden = true;
+        manualNote.innerHTML = MANUAL_NOTE.ios;
+        setManual(true);
+      } else {
+        onetouch.hidden = false;
+        kakaoZone.hidden = true;
+        manualNote.innerHTML = MANUAL_NOTE.default;
+        setManual(false);
+      }
+
+      render(current.key, current.kakao);
+    })();
+  </script>
+</body>
+</html>

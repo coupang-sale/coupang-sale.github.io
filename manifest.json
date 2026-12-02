@@ -1,0 +1,19 @@
+{
+  "name": "쿠팡추천템",
+  "short_name": "쿠팡추천템",
+  "description": "쿠팡추천템 홈 화면 바로가기",
+  "lang": "ko",
+  "start_url": "./?start=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9F0",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
