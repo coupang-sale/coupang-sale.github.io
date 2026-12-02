@@ -26,11 +26,19 @@
     * { -webkit-tap-highlight-color: transparent; }
     [hidden] { display: none !important; }
 
-    /* ---------- 다크모드 대응: 흰 바탕 + 쿠팡 블루 ----------
-       삼성 인터넷·크롬의 '강제 다크모드'가 켜져 있어도 붉은색(경고 느낌)이
-       나오지 않도록 페이지 전체를 흰 바탕(#FFFFFF) + 쿠팡 블루(#0073E6) 계열로만
-       구성합니다. 주황·빨강 계열 색은 배경·버튼·배지·테두리·그림자 어디에도
-       쓰지 않았습니다. (주황은 다크모드 엔진이 명도를 낮추면 붉게 보입니다) */
+    /* ---------- 바탕: 흰색 단색 + 에르메스 오렌지 '아웃라인' 전용 ----------
+       강제 다크(Blink auto dark)가 켜져도 큰 면적의 색 덩어리가 생기지 않도록
+       버튼·배지·칩·스텝 번호에는 채워진 바탕색을 아예 쓰지 않습니다.
+       오렌지는 오직 테두리(2px / 1.5px)와 글씨·아이콘에만 사용합니다. */
+    :root {
+      --ink: #111827;
+      --ink-2: #4B5563;
+      --ink-3: #6B7280;
+      --line: #E5E7EB;
+      --line-2: #D1D5DB;
+      --accent: #F37021;      /* 에르메스 오렌지 (테두리·아이콘) */
+      --accent-ink: #D85A0E;  /* 오렌지 글씨 */
+    }
     :root, html, body {
       color-scheme: light;       /* 폴백 */
       color-scheme: only light;  /* 표준 표기 — 강제 다크 제외 */
@@ -41,7 +49,7 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
       background-color: #FFFFFF;
-      color: #111827;
+      color: var(--ink);
       word-break: keep-all;
       overflow-wrap: break-word;
     }
@@ -56,7 +64,7 @@
     .hero { text-align: center; }
     .app-icon {
       width: 92px; height: 92px; border-radius: 22px;
-      box-shadow: 0 8px 20px rgba(13, 71, 161, .14);
+      box-shadow: 0 8px 20px rgba(17, 24, 39, .12);
       display: block; margin: 0 auto 18px;
     }
     h1 {
@@ -64,61 +72,65 @@
       letter-spacing: -0.4px; color: #0F172A;
     }
     .lede {
-      font-size: 15px; line-height: 1.6; color: #5B6472;
+      font-size: 15px; line-height: 1.6; color: var(--ink-3);
       margin: 0 0 22px;
     }
 
     /* ---------- 안심 문구 ---------- */
     .assure {
-      background: #F7F9FC; border: 1px solid #E3EAF3; border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--line); border-radius: 18px;
       padding: 16px 16px 15px; text-align: left;
     }
     .assure-top { display: flex; gap: 12px; align-items: flex-start; }
     .assure-badge {
-      flex: none; background: #E8F5E9; color: #1B5E20;
+      flex: none;
+      background: transparent; color: var(--accent-ink);
+      border: 1px solid var(--accent);
       font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px;
-      padding: 7px 11px; border-radius: 999px; line-height: 1;
+      padding: 6px 10px; border-radius: 999px; line-height: 1;
       margin-top: 2px; white-space: nowrap;
     }
-    .assure p { margin: 0; font-size: 13.5px; line-height: 1.62; color: #4B5563; }
+    .assure p { margin: 0; font-size: 13.5px; line-height: 1.62; color: var(--ink-2); }
     .assure strong { color: #0F172A; font-weight: 800; }
     .assure p + p { margin-top: 6px; }
 
-    /* ---------- 원터치 메인 ---------- */
+    /* ---------- 원터치 메인 (오렌지 2px 아웃라인 · 바탕색 없음) ---------- */
     .onetouch { margin: 18px 0 4px; text-align: center; }
     .btn-onetouch {
       display: block; width: 100%; box-sizing: border-box;
-      background: #0073E6; color: #fff; border: 0; cursor: pointer;
+      background-color: transparent; color: var(--accent-ink);
+      border: 2px solid var(--accent); cursor: pointer;
       font: inherit; font-size: 18.5px; font-weight: 800; letter-spacing: -0.3px;
-      padding: 21px 16px; border-radius: 18px; text-align: center;
+      padding: 19px 16px; border-radius: 18px; text-align: center;
       text-decoration: none; line-height: 1.3;
-      box-shadow: 0 10px 22px rgba(0, 115, 230, .28);
+      box-shadow: none;
     }
-    .btn-onetouch:active { background: #005CC5; }
-    .btn-ico { vertical-align: -3.5px; margin-right: 7px; }
+    .btn-onetouch:active { border-color: var(--accent-ink); color: #B9480B; }
+    .btn-ico { vertical-align: -3.5px; margin-right: 8px; color: var(--accent); }
     .onetouch-sub {
-      margin: 11px 2px 0; font-size: 13px; line-height: 1.55; color: #6B7280;
+      margin: 11px 2px 0; font-size: 13px; line-height: 1.55; color: var(--ink-3);
     }
-    .onetouch-sub b { color: #0056B3; font-weight: 800; }
+    .onetouch-sub b { color: var(--accent-ink); font-weight: 800; }
     .onetouch-alert {
-      margin: 12px 0 0; background: #F1F6FE; border: 1px dashed #C3D9F5;
+      margin: 12px 0 0; background: #FFFFFF; border: 1px dashed var(--line);
       border-radius: 12px; padding: 11px 13px; text-align: left;
-      font-size: 13px; line-height: 1.55; color: #24507F;
+      font-size: 13px; line-height: 1.55; color: var(--ink-2);
     }
-    .onetouch-alert b { color: #0056B3; }
+    .onetouch-alert b { color: var(--accent-ink); }
 
     /* 카톡 인앱 안내 */
     .kakao-note {
-      margin: 0 0 12px; background: #fff; border: 1px solid #DCE6F5;
+      margin: 0 0 12px; background: #FFFFFF; border: 1px solid var(--line);
       border-radius: 14px; padding: 13px 14px; text-align: left;
-      font-size: 13.5px; line-height: 1.6; color: #4B5563;
+      font-size: 13.5px; line-height: 1.6; color: var(--ink-2);
     }
-    .kakao-note b { color: #0056B3; font-weight: 800; }
+    .kakao-note b { color: var(--accent-ink); font-weight: 800; }
 
     /* ---------- 가이드(수동 안내) ---------- */
     .guide {
-      background: #fff; border: 1px solid #E9EEF6; border-radius: 20px; padding: 12px 15px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; padding: 12px 15px;
+      box-shadow: 0 10px 26px rgba(17, 24, 39, .05);
       margin: 16px 0 16px;
     }
     .guide.is-open { padding: 15px 16px 8px; }
@@ -127,18 +139,20 @@
       gap: 6px 10px; flex-wrap: wrap;
     }
     .chip {
-      background: #EAF2FF; color: #0056B3; font-size: 12.5px; font-weight: 800;
-      padding: 7px 12px; border-radius: 999px; letter-spacing: -0.2px;
+      background-color: transparent; color: var(--ink-2);
+      border: 1px solid var(--line-2);
+      font-size: 12.5px; font-weight: 800;
+      padding: 6px 11px; border-radius: 999px; letter-spacing: -0.2px;
     }
     .link-btn {
       background: none; border: 0; padding: 5px 2px; cursor: pointer;
-      font: inherit; font-size: 12.5px; font-weight: 700; color: #5B6472;
+      font: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink-3);
       text-decoration: underline; text-underline-offset: 3px; margin-left: auto;
     }
-    .link-btn:active { color: #0073E6; }
+    .link-btn:active { color: var(--accent-ink); }
     .manual-note {
-      margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #24507F;
-      background: #F1F6FE; border-radius: 12px; padding: 11px 13px;
+      margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-2);
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px;
     }
     .tabs-label {
       margin: 12px 0 0; font-size: 12px; font-weight: 800;
@@ -146,22 +160,23 @@
     }
     .tabs {
       display: flex; gap: 7px; flex-wrap: wrap;
-      padding: 8px 0 4px; border-bottom: 1px dashed #E7EDF5;
+      padding: 8px 0 4px; border-bottom: 1px dashed var(--line);
     }
     .tab {
-      border: 1.5px solid #DDE5EF; background: #fff; color: #5B6472;
+      border: 1.5px solid var(--line-2); background-color: transparent; color: var(--ink-2);
       font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -0.2px;
-      padding: 8px 11px; border-radius: 999px; cursor: pointer;
+      padding: 7px 11px; border-radius: 999px; cursor: pointer;
     }
     .tab[aria-selected="true"] {
-      border-color: #0073E6; background: #EAF2FF; color: #0056B3;
+      border-color: var(--accent); background-color: transparent; color: var(--accent-ink);
     }
     .steps { list-style: none; margin: 6px 0 0; padding: 0; }
     .step { display: flex; gap: 13px; padding: 13px 0; }
-    .step + .step { border-top: 1px solid #EEF2F7; }
+    .step + .step { border-top: 1px solid #EFF1F4; }
     .step-num {
       flex: none; width: 32px; height: 32px; border-radius: 50%;
-      background: #EAF2FF; color: #0056B3; font-weight: 800; font-size: 15px;
+      background-color: transparent; border: 1.5px solid var(--accent);
+      color: var(--accent-ink); font-weight: 800; font-size: 15px;
       display: flex; align-items: center; justify-content: center;
       margin-top: 1px;
     }
@@ -171,41 +186,45 @@
       line-height: 1.4; margin: 0 0 4px; color: #0F172A;
     }
     .step-title .key {
-      color: #0056B3; background: #EAF2FF; border-radius: 6px;
+      color: var(--accent-ink); background-color: transparent;
+      border: 1px solid #F2C9AE; border-radius: 6px;
       padding: 0 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone;
     }
-    .step-desc { font-size: 13.5px; line-height: 1.6; color: #5B6472; margin: 0; }
+    .step-desc { font-size: 13.5px; line-height: 1.6; color: var(--ink-3); margin: 0; }
     .step-btn {
-      display: inline-block; margin-top: 9px; background: #0073E6; color: #fff;
+      display: inline-block; margin-top: 9px;
+      background-color: transparent; color: var(--accent-ink);
+      border: 2px solid var(--accent);
       text-decoration: none; font-size: 15px; font-weight: 800;
-      padding: 12px 18px; border-radius: 12px;
+      padding: 11px 17px; border-radius: 12px;
     }
     .guide-note {
-      background: #F1F6FE; border-radius: 12px; margin: 4px 0 14px;
-      padding: 11px 13px; font-size: 13px; line-height: 1.55; color: #24507F;
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; margin: 4px 0 14px;
+      padding: 11px 13px; font-size: 13px; line-height: 1.55; color: var(--ink-2);
     }
-    .guide-note b { color: #0056B3; }
+    .guide-note b { color: var(--accent-ink); }
 
     /* ---------- CTA ---------- */
     .btn-main {
       display: block; text-align: center; text-decoration: none;
-      background: #fff; color: #0056B3; border: 1.5px solid #BBD4F2;
+      background-color: transparent; color: var(--accent-ink);
+      border: 2px solid var(--accent);
       font-size: 16.5px; font-weight: 800;
-      padding: 17px 16px; border-radius: 16px; letter-spacing: -0.3px;
+      padding: 16px 16px; border-radius: 16px; letter-spacing: -0.3px;
     }
-    .btn-main:active { background: #EAF2FF; }
+    .btn-main:active { border-color: var(--accent-ink); color: #B9480B; }
 
     /* ---------- 하단 안심 ---------- */
     .assure-bottom { margin-top: 16px; padding: 16px; }
     .assure-title { font-size: 14px; font-weight: 800; color: #0F172A; margin: 0 0 9px !important; }
     .assure-bottom ul { margin: 0; padding: 0; list-style: none; }
     .assure-bottom li {
-      font-size: 13.5px; line-height: 1.55; color: #4B5563;
+      font-size: 13.5px; line-height: 1.55; color: var(--ink-2);
       padding-left: 20px; position: relative; margin-bottom: 5px;
     }
     .assure-bottom li::before {
       content: "✓"; position: absolute; left: 3px; top: 0;
-      color: #0073E6; font-weight: 800;
+      color: var(--accent); font-weight: 800;
     }
     .assure-foot {
       margin: 10px 0 0 !important; font-size: 12.5px !important;
@@ -224,27 +243,35 @@
       .guide { padding: 20px 22px 12px; }
       .step-title { font-size: 18px; }
       .step-desc { font-size: 14.5px; }
-      .btn-onetouch { font-size: 20px; padding: 23px 18px; }
+      .btn-onetouch { font-size: 20px; padding: 21px 18px; }
     }
 
     /* ---------- 색 고정 (강제 다크·색상 반전 방지) ----------
-       다크모드 엔진이 색을 밀어넣어도 흰 바탕과 블루 톤이 그대로 유지되도록
-       주요 배경/버튼/배지 색상을 명시적으로 고정합니다. */
+       다크모드 엔진이 색을 밀어넣어도 흰 바탕이 유지되고,
+       버튼·배지·칩·스텝 번호에는 채워진 바탕색이 절대 생기지 않도록 고정합니다.
+       (채워진 주황/빨강 바탕 = 강제 다크에서 붉은 덩어리로 보이는 원인) */
     html, body { background-color: #FFFFFF !important; }
-    .assure, .assure-bottom { background-color: #F7F9FC !important; }
-    .onetouch-alert, .manual-note, .guide-note { background-color: #F1F6FE !important; }
-    .guide, .kakao-note, .btn-main, .tab { background-color: #FFFFFF !important; }
-    .btn-onetouch, .step-btn {
-      background-color: #0073E6 !important; color: #FFFFFF !important;
+    .assure, .assure-bottom, .assure-top,
+    .kakao-note, .guide, .onetouch-alert, .manual-note, .guide-note {
+      background-color: #FFFFFF !important;
     }
-    .btn-onetouch { box-shadow: 0 10px 22px rgba(0, 115, 230, .28) !important; }
-    .btn-onetouch:active { background-color: #005CC5 !important; }
-    .chip, .step-num, .tab[aria-selected="true"], .step-title .key {
-      background-color: #EAF2FF !important; color: #0056B3 !important;
+    .btn-onetouch, .btn-main, .step-btn,
+    .chip, .assure-badge, .step-num, .tab, .tab[aria-selected="true"],
+    .step-title .key {
+      background-color: transparent !important;
     }
-    .assure-badge { background-color: #E8F5E9 !important; color: #1B5E20 !important; }
-    .btn-main { color: #0056B3 !important; border-color: #BBD4F2 !important; }
-    .onetouch-alert, .manual-note, .guide-note { border-color: #DCE6F5 !important; }
+    .btn-onetouch, .btn-main, .step-btn, .step-num { border-color: var(--accent) !important; }
+    .btn-onetouch, .btn-main, .step-btn, .onetouch-sub b, .onetouch-alert b,
+    .kakao-note b, .guide-note b, .step-num, .link-btn:active {
+      color: var(--accent-ink) !important;
+    }
+    .btn-onetouch { box-shadow: none !important; }
+    .btn-ico { color: var(--accent) !important; }
+    .chip { color: var(--ink-2) !important; border-color: var(--line-2) !important; }
+    .assure-badge { color: var(--accent-ink) !important; border-color: var(--accent) !important; }
+    .assure, .kakao-note, .onetouch-alert, .manual-note, .guide, .guide-note {
+      border-color: var(--line) !important;
+    }
   </style>
 </head>
 <body>
