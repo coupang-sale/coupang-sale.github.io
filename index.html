@@ -225,11 +225,11 @@
       <p class="onetouch-alert" id="onetouch-alert" hidden></p>
     </section>
 
-    <!-- 카톡 인앱에서는 브라우저로 먼저 넘깁니다 -->
+    <!-- 카톡 인앱에서는 인터넷(기본 브라우저)으로 먼저 넘깁니다 -->
     <section class="onetouch" id="kakao-zone" aria-label="카톡 안내" hidden>
       <p class="kakao-note" id="kakao-note"></p>
-      <a class="btn-onetouch" id="btn-chrome" href="#">크롬으로 열기 (1단계)</a>
-      <p class="onetouch-sub">크롬에서 열리면 <b>[📲 홈 화면에 아이콘 추가하기]</b> 버튼 하나로 끝나요.</p>
+      <a class="btn-onetouch" id="btn-chrome" href="#">1단계: 인터넷으로 열기</a>
+      <p class="onetouch-sub" id="kakao-sub">인터넷(삼성 인터넷·크롬)에서 열리면 <b>[📲 홈 화면에 아이콘 추가하기]</b> 버튼 하나로 끝나요.</p>
     </section>
 
     <!-- 수동 안내 (원터치가 안 될 때) -->
@@ -292,26 +292,53 @@
       var START = false;
       try { START = new URLSearchParams(location.search).get("start") === "1"; } catch (e) { }
 
-      /* 인포크를 크롬 일반 탭으로 열기 (PWA 껍데기 벗어나기) */
+      /* 카톡 공식 외부 브라우저 열기 스키마.
+         package를 지정하지 않아 기기 기본 브라우저(삼성 인터넷·크롬 등)로 열립니다. */
+      function kakaoExternalUrl() {
+        return "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+      }
+      /* 인포크를 크롬 일반 탭으로 열기 (PWA 껍데기 벗어나기) — 기존 동작 유지 */
       function inpockIntent() {
         return "intent://link.inpock.co.kr/noid#Intent;scheme=https;package=com.android.chrome;" +
           "S.browser_fallback_url=" + encodeURIComponent(TARGET) + ";end";
       }
-      /* 지금 페이지를 크롬으로 열기 (카톡 인앱 탈출) */
+      /* 지금 페이지를 기본 브라우저로 열기 (카톡 스키마가 안 먹을 때의 폴백). package 미지정 일반 intent */
       function pageIntent() {
         var host = location.host + location.pathname + location.search;
         return "intent://" + host + "#Intent;scheme=" + location.protocol.replace(":", "") +
-          ";package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+          ";S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+      }
+      /* 카톡 스키마 → (실패 시) 일반 intent 순서로 한 번씩 시도 */
+      var escTimer = null;
+      function openExternalNow() {
+        try { location.href = kakaoExternalUrl(); } catch (e) { }
+        clearTimeout(escTimer);
+        escTimer = setTimeout(function () {
+          if (document.visibilityState === "visible" && !document.hidden) {
+            try { location.href = pageIntent(); } catch (e) { }
+          }
+        }, 1200);
       }
 
       /* 홈 화면 아이콘으로 열렸으면(start_url ?start=1 또는 standalone) 안내 화면 없이 바로 이동.
          일반 방문에서는 절대 자동 이동하지 않습니다. */
       if (START || isStandalone) {
         if (isAndroid) {
-          location.replace(inpockIntent());
-          setTimeout(function () {
-            if (document.visibilityState === "visible") location.replace(TARGET);
-          }, 1500);
+          if (isKakao) {
+            try { location.replace(kakaoExternalUrl()); } catch (e) { }
+            setTimeout(function () {
+              if (document.visibilityState === "visible") location.replace(TARGET);
+            }, 1500);
+          } else if (isStandalone) {
+            /* PWA 껍데기로 열린 경우에만 크롬 일반 탭으로 전환 */
+            location.replace(inpockIntent());
+            setTimeout(function () {
+              if (document.visibilityState === "visible") location.replace(TARGET);
+            }, 1500);
+          } else {
+            /* 삼성 인터넷 단축아이콘처럼 이미 일반 탭이면 바로 이동 */
+            location.replace(TARGET);
+          }
         } else {
           location.replace(TARGET);
         }
@@ -380,7 +407,7 @@
 
       /* 카톡 인앱에서는 브라우저로 넘기는 안내가 먼저 필요합니다. */
       var KAKAO_NOTE = {
-        android: "지금 <b>카톡 안에서</b> 열렸어요. 카톡 안에서는 원터치가 안 되니 <b>[크롬으로 열기]</b>를 먼저 눌러 주세요.",
+        android: "지금 <b>카톡 안에서</b> 열렸어요. 카톡 안에서는 원터치가 안 되니 <b>[1단계: 인터넷으로 열기]</b>를 먼저 눌러 주세요. 쓰시는 인터넷 앱(삼성 인터넷·크롬)으로 넘어가요.",
         ios: "지금 <b>카톡 안에서</b> 열렸어요. 오른쪽 아래 <b>⋯(또는 공유) → [Safari로 열기]</b>를 먼저 눌러 주세요."
       };
 
@@ -414,13 +441,14 @@
       var alertEl = document.getElementById("onetouch-alert");
       var kakaoZone = document.getElementById("kakao-zone");
       var kakaoNote = document.getElementById("kakao-note");
+      var kakaoSub = document.getElementById("kakao-sub");
       var btnChrome = document.getElementById("btn-chrome");
       var current = detect();
 
       var MANUAL_NOTE = {
         default: "원터치 버튼이 안 뜰 때 쓰는 방법이에요. 아래에서 지금 기기에 맞는 순서를 보세요.",
         ios: "아이폰·사파리는 자동 추가 버튼이 없어요. 아래 <b>2단계</b>만 그대로 눌러 주세요.",
-        kakao: "먼저 브라우저(크롬/Safari)로 연 뒤, 아래 순서대로 해 주세요."
+        kakao: "먼저 인터넷(삼성 인터넷·크롬/Safari)으로 연 뒤, 아래 순서대로 해 주세요."
       };
 
       function render(key, kakao) {
@@ -430,12 +458,12 @@
         var html = "";
         if (kakao && KAKAO_NOTE[key === "ios_safari" ? "ios" : "android"]) {
           html += "<li class='step'><span class='step-num'>!</span><span class='step-body'>" +
-            "<p class='step-title'>먼저 <span class='key'>" + (key === "ios_safari" ? "[Safari로 열기]" : "[크롬으로 열기]") + "</span></p>" +
+            "<p class='step-title'>먼저 <span class='key'>" + (key === "ios_safari" ? "[Safari로 열기]" : "[1단계: 인터넷으로 열기]") + "</span></p>" +
             "<p class='step-desc'>" + (key === "ios_safari"
               ? "카톡 화면 오른쪽 아래 ⋯(또는 공유)를 누르고 [Safari로 열기]를 선택해 주세요."
-              : "카톡 화면 오른쪽 아래 ⋯를 누르고 [다른 브라우저로 열기] → [Chrome]을 선택해 주세요.") + "</p>" +
+              : "위 버튼이 안 되면 카톡 화면 오른쪽 아래 ⋯ → [다른 브라우저로 열기]에서 쓰시는 인터넷(삼성 인터넷·크롬)을 골라 주세요.") + "</p>" +
             (key === "android_chrome"
-              ? "<a class='step-btn' href='" + pageIntent() + "'>크롬으로 열기</a>"
+              ? "<a class='step-btn' href='" + kakaoExternalUrl() + "'>1단계: 인터넷으로 열기</a>"
               : "") +
             "</span></li>";
         }
@@ -484,6 +512,22 @@
 
       btnOthers.addEventListener("click", function () {
         setManual(manualWrap.hidden);
+      });
+
+      /* 카톡 탈출 버튼: 카톡 공식 스키마 → 실패 시 일반 intent 폴백 */
+      btnChrome.addEventListener("click", function (e) {
+        e.preventDefault();
+        openExternalNow();
+      });
+      stepsEl.addEventListener("click", function (e) {
+        var t = e.target;
+        while (t && t !== stepsEl && !(t.className && String(t.className).indexOf("step-btn") > -1)) {
+          t = t.parentNode;
+        }
+        if (t && t !== stepsEl) {
+          e.preventDefault();
+          openExternalNow();
+        }
       });
 
       /* ---------- 원터치(beforeinstallprompt) ---------- */
@@ -543,13 +587,16 @@
         onetouch.hidden = true;
         kakaoZone.hidden = false;
         kakaoNote.innerHTML = KAKAO_NOTE[iosLike ? "ios" : "android"];
+        kakaoSub.innerHTML = iosLike
+          ? "인터넷(사파리)에서 열리면 아래 <b>2단계</b>만 그대로 눌러 주세요."
+          : "인터넷(삼성 인터넷·크롬)에서 열리면 <b>[📲 홈 화면에 아이콘 추가하기]</b> 버튼 하나로 끝나요.";
         if (iosLike) {
           btnChrome.hidden = true;
           manualNote.innerHTML = MANUAL_NOTE.kakao;
           setManual(true);
         } else {
           btnChrome.hidden = false;
-          btnChrome.setAttribute("href", pageIntent());
+          btnChrome.setAttribute("href", kakaoExternalUrl());
           manualNote.innerHTML = MANUAL_NOTE.kakao;
           setManual(false);
         }
