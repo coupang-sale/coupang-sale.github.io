@@ -26,21 +26,22 @@
     * { -webkit-tap-highlight-color: transparent; }
     [hidden] { display: none !important; }
 
-    /* ---------- 강제 다크모드 색상 반전 방지 ----------
-       삼성 인터넷·크롬의 '강제 다크모드'가 크림색 배경(#FFF9F0)을 어둡게,
-       에르메스 오렌지(#F37021)를 붉은색으로 뒤집지 않도록 라이트 전용으로 선언합니다.
-       (구형 브라우저는 light, 최신 브라우저는 light only 로 해석) */
+    /* ---------- 다크모드 대응: 흰 바탕 + 쿠팡 블루 ----------
+       삼성 인터넷·크롬의 '강제 다크모드'가 켜져 있어도 붉은색(경고 느낌)이
+       나오지 않도록 페이지 전체를 흰 바탕(#FFFFFF) + 쿠팡 블루(#0073E6) 계열로만
+       구성합니다. 주황·빨강 계열 색은 배경·버튼·배지·테두리·그림자 어디에도
+       쓰지 않았습니다. (주황은 다크모드 엔진이 명도를 낮추면 붉게 보입니다) */
     :root, html, body {
       color-scheme: light;       /* 폴백 */
       color-scheme: only light;  /* 표준 표기 — 강제 다크 제외 */
       color-scheme: light only;  /* 키워드 순서 무관, 동일 의미 */
     }
-    html { background-color: #FFF9F0; }
+    html { background-color: #FFFFFF; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-      background-color: #FFF9F0;
-      color: #191f28;
+      background-color: #FFFFFF;
+      color: #111827;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
@@ -55,68 +56,69 @@
     .hero { text-align: center; }
     .app-icon {
       width: 92px; height: 92px; border-radius: 22px;
-      box-shadow: 0 8px 20px rgba(160, 90, 30, .18);
+      box-shadow: 0 8px 20px rgba(13, 71, 161, .14);
       display: block; margin: 0 auto 18px;
     }
     h1 {
       font-size: 25px; line-height: 1.34; margin: 0 0 12px;
-      letter-spacing: -0.4px; color: #1c1a18;
+      letter-spacing: -0.4px; color: #0F172A;
     }
     .lede {
-      font-size: 15px; line-height: 1.6; color: #6b6259;
+      font-size: 15px; line-height: 1.6; color: #5B6472;
       margin: 0 0 22px;
     }
 
     /* ---------- 안심 문구 ---------- */
     .assure {
-      background: #fff; border: 1px solid #ffe2c9; border-radius: 18px;
+      background: #F7F9FC; border: 1px solid #E3EAF3; border-radius: 18px;
       padding: 16px 16px 15px; text-align: left;
     }
     .assure-top { display: flex; gap: 12px; align-items: flex-start; }
     .assure-badge {
-      flex: none; background: #FFF1E2; color: #C0520A;
+      flex: none; background: #E8F5E9; color: #1B5E20;
       font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px;
       padding: 7px 11px; border-radius: 999px; line-height: 1;
       margin-top: 2px; white-space: nowrap;
     }
-    .assure p { margin: 0; font-size: 13.5px; line-height: 1.62; color: #4e453d; }
-    .assure strong { color: #1c1a18; font-weight: 800; }
+    .assure p { margin: 0; font-size: 13.5px; line-height: 1.62; color: #4B5563; }
+    .assure strong { color: #0F172A; font-weight: 800; }
     .assure p + p { margin-top: 6px; }
 
     /* ---------- 원터치 메인 ---------- */
     .onetouch { margin: 18px 0 4px; text-align: center; }
     .btn-onetouch {
       display: block; width: 100%; box-sizing: border-box;
-      background: #F37021; color: #fff; border: 0; cursor: pointer;
+      background: #0073E6; color: #fff; border: 0; cursor: pointer;
       font: inherit; font-size: 18.5px; font-weight: 800; letter-spacing: -0.3px;
       padding: 21px 16px; border-radius: 18px; text-align: center;
       text-decoration: none; line-height: 1.3;
-      box-shadow: 0 10px 22px rgba(243, 112, 33, .30);
+      box-shadow: 0 10px 22px rgba(0, 115, 230, .28);
     }
-    .btn-onetouch:active { background: #d95f12; }
+    .btn-onetouch:active { background: #005CC5; }
+    .btn-ico { vertical-align: -3.5px; margin-right: 7px; }
     .onetouch-sub {
-      margin: 11px 2px 0; font-size: 13px; line-height: 1.55; color: #8a7f74;
+      margin: 11px 2px 0; font-size: 13px; line-height: 1.55; color: #6B7280;
     }
-    .onetouch-sub b { color: #C0520A; font-weight: 800; }
+    .onetouch-sub b { color: #0056B3; font-weight: 800; }
     .onetouch-alert {
-      margin: 12px 0 0; background: #FFF8F0; border: 1px dashed #f3cda6;
+      margin: 12px 0 0; background: #F1F6FE; border: 1px dashed #C3D9F5;
       border-radius: 12px; padding: 11px 13px; text-align: left;
-      font-size: 13px; line-height: 1.55; color: #8a5a33;
+      font-size: 13px; line-height: 1.55; color: #24507F;
     }
-    .onetouch-alert b { color: #C0520A; }
+    .onetouch-alert b { color: #0056B3; }
 
     /* 카톡 인앱 안내 */
     .kakao-note {
-      margin: 0 0 12px; background: #fff; border: 1px solid #ffe2c9;
+      margin: 0 0 12px; background: #fff; border: 1px solid #DCE6F5;
       border-radius: 14px; padding: 13px 14px; text-align: left;
-      font-size: 13.5px; line-height: 1.6; color: #4e453d;
+      font-size: 13.5px; line-height: 1.6; color: #4B5563;
     }
-    .kakao-note b { color: #C0520A; font-weight: 800; }
+    .kakao-note b { color: #0056B3; font-weight: 800; }
 
     /* ---------- 가이드(수동 안내) ---------- */
     .guide {
-      background: #fff; border-radius: 20px; padding: 12px 15px;
-      box-shadow: 0 10px 26px rgba(150, 100, 50, .07);
+      background: #fff; border: 1px solid #E9EEF6; border-radius: 20px; padding: 12px 15px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
       margin: 16px 0 16px;
     }
     .guide.is-open { padding: 15px 16px 8px; }
@@ -125,93 +127,93 @@
       gap: 6px 10px; flex-wrap: wrap;
     }
     .chip {
-      background: #F37021; color: #fff; font-size: 12.5px; font-weight: 800;
+      background: #EAF2FF; color: #0056B3; font-size: 12.5px; font-weight: 800;
       padding: 7px 12px; border-radius: 999px; letter-spacing: -0.2px;
     }
     .link-btn {
       background: none; border: 0; padding: 5px 2px; cursor: pointer;
-      font: inherit; font-size: 12.5px; font-weight: 700; color: #8a7f74;
+      font: inherit; font-size: 12.5px; font-weight: 700; color: #5B6472;
       text-decoration: underline; text-underline-offset: 3px; margin-left: auto;
     }
-    .link-btn:active { color: #F37021; }
+    .link-btn:active { color: #0073E6; }
     .manual-note {
-      margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #8a5a33;
-      background: #FFF8F0; border-radius: 12px; padding: 11px 13px;
+      margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #24507F;
+      background: #F1F6FE; border-radius: 12px; padding: 11px 13px;
     }
     .tabs-label {
       margin: 12px 0 0; font-size: 12px; font-weight: 800;
-      letter-spacing: .2px; color: #b3a89c;
+      letter-spacing: .2px; color: #9AA4B2;
     }
     .tabs {
       display: flex; gap: 7px; flex-wrap: wrap;
-      padding: 8px 0 4px; border-bottom: 1px dashed #f0e4d6;
+      padding: 8px 0 4px; border-bottom: 1px dashed #E7EDF5;
     }
     .tab {
-      border: 1.5px solid #ecdfd0; background: #fffdfa; color: #6b6259;
+      border: 1.5px solid #DDE5EF; background: #fff; color: #5B6472;
       font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -0.2px;
       padding: 8px 11px; border-radius: 999px; cursor: pointer;
     }
     .tab[aria-selected="true"] {
-      border-color: #F37021; background: #FFF1E2; color: #C0520A;
+      border-color: #0073E6; background: #EAF2FF; color: #0056B3;
     }
     .steps { list-style: none; margin: 6px 0 0; padding: 0; }
     .step { display: flex; gap: 13px; padding: 13px 0; }
-    .step + .step { border-top: 1px solid #f6efe6; }
+    .step + .step { border-top: 1px solid #EEF2F7; }
     .step-num {
       flex: none; width: 32px; height: 32px; border-radius: 50%;
-      background: #F37021; color: #fff; font-weight: 800; font-size: 15px;
+      background: #EAF2FF; color: #0056B3; font-weight: 800; font-size: 15px;
       display: flex; align-items: center; justify-content: center;
       margin-top: 1px;
     }
     .step-body { min-width: 0; }
     .step-title {
       font-size: 16.5px; font-weight: 800; letter-spacing: -0.3px;
-      line-height: 1.4; margin: 0 0 4px; color: #1c1a18;
+      line-height: 1.4; margin: 0 0 4px; color: #0F172A;
     }
     .step-title .key {
-      color: #C0520A; background: #FFF1E2; border-radius: 6px;
+      color: #0056B3; background: #EAF2FF; border-radius: 6px;
       padding: 0 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone;
     }
-    .step-desc { font-size: 13.5px; line-height: 1.6; color: #6b6259; margin: 0; }
+    .step-desc { font-size: 13.5px; line-height: 1.6; color: #5B6472; margin: 0; }
     .step-btn {
-      display: inline-block; margin-top: 9px; background: #F37021; color: #fff;
+      display: inline-block; margin-top: 9px; background: #0073E6; color: #fff;
       text-decoration: none; font-size: 15px; font-weight: 800;
       padding: 12px 18px; border-radius: 12px;
     }
     .guide-note {
-      background: #FFF8F0; border-radius: 12px; margin: 4px 0 14px;
-      padding: 11px 13px; font-size: 13px; line-height: 1.55; color: #8a5a33;
+      background: #F1F6FE; border-radius: 12px; margin: 4px 0 14px;
+      padding: 11px 13px; font-size: 13px; line-height: 1.55; color: #24507F;
     }
-    .guide-note b { color: #C0520A; }
+    .guide-note b { color: #0056B3; }
 
     /* ---------- CTA ---------- */
     .btn-main {
       display: block; text-align: center; text-decoration: none;
-      background: #fff; color: #C0520A; border: 1.5px solid #f3cda6;
+      background: #fff; color: #0056B3; border: 1.5px solid #BBD4F2;
       font-size: 16.5px; font-weight: 800;
       padding: 17px 16px; border-radius: 16px; letter-spacing: -0.3px;
     }
-    .btn-main:active { background: #fff3e6; }
+    .btn-main:active { background: #EAF2FF; }
 
     /* ---------- 하단 안심 ---------- */
     .assure-bottom { margin-top: 16px; padding: 16px; }
-    .assure-title { font-size: 14px; font-weight: 800; color: #1c1a18; margin: 0 0 9px !important; }
+    .assure-title { font-size: 14px; font-weight: 800; color: #0F172A; margin: 0 0 9px !important; }
     .assure-bottom ul { margin: 0; padding: 0; list-style: none; }
     .assure-bottom li {
-      font-size: 13.5px; line-height: 1.55; color: #4e453d;
+      font-size: 13.5px; line-height: 1.55; color: #4B5563;
       padding-left: 20px; position: relative; margin-bottom: 5px;
     }
     .assure-bottom li::before {
       content: "✓"; position: absolute; left: 3px; top: 0;
-      color: #F37021; font-weight: 800;
+      color: #0073E6; font-weight: 800;
     }
     .assure-foot {
       margin: 10px 0 0 !important; font-size: 12.5px !important;
-      color: #8a8078 !important; line-height: 1.55;
+      color: #7C8798 !important; line-height: 1.55;
     }
 
     footer {
-      text-align: center; font-size: 12px; color: #b3a89c;
+      text-align: center; font-size: 12px; color: #9AA4B2;
       margin-top: 26px; letter-spacing: .2px;
     }
 
@@ -225,24 +227,24 @@
       .btn-onetouch { font-size: 20px; padding: 23px 18px; }
     }
 
-    /* ---------- 브랜드 색 고정 (강제 다크·색상 반전 방지) ----------
-       다크모드 엔진이 색을 밀어넣어도 크림 배경과 에르메스 오렌지는 그대로 유지되도록
+    /* ---------- 색 고정 (강제 다크·색상 반전 방지) ----------
+       다크모드 엔진이 색을 밀어넣어도 흰 바탕과 블루 톤이 그대로 유지되도록
        주요 배경/버튼/배지 색상을 명시적으로 고정합니다. */
-    html, body { background-color: #FFF9F0 !important; }
-    .assure, .kakao-note, .guide, .btn-main { background-color: #FFFFFF !important; }
-    .btn-onetouch {
-      background-color: #F37021 !important; color: #FFFFFF !important;
-      box-shadow: 0 10px 22px rgba(243, 112, 33, .30) !important;
+    html, body { background-color: #FFFFFF !important; }
+    .assure, .assure-bottom { background-color: #F7F9FC !important; }
+    .onetouch-alert, .manual-note, .guide-note { background-color: #F1F6FE !important; }
+    .guide, .kakao-note, .btn-main, .tab { background-color: #FFFFFF !important; }
+    .btn-onetouch, .step-btn {
+      background-color: #0073E6 !important; color: #FFFFFF !important;
     }
-    .btn-onetouch:active { background-color: #D95F12 !important; }
-    .chip, .step-num, .step-btn {
-      background-color: #F37021 !important; color: #FFFFFF !important;
+    .btn-onetouch { box-shadow: 0 10px 22px rgba(0, 115, 230, .28) !important; }
+    .btn-onetouch:active { background-color: #005CC5 !important; }
+    .chip, .step-num, .tab[aria-selected="true"], .step-title .key {
+      background-color: #EAF2FF !important; color: #0056B3 !important;
     }
-    .assure-badge, .tab[aria-selected="true"], .step-title .key {
-      background-color: #FFF1E2 !important; color: #C0520A !important;
-    }
-    .onetouch-alert, .manual-note, .guide-note { background-color: #FFF8F0 !important; }
-    .tab { background-color: #FFFDFA !important; }
+    .assure-badge { background-color: #E8F5E9 !important; color: #1B5E20 !important; }
+    .btn-main { color: #0056B3 !important; border-color: #BBD4F2 !important; }
+    .onetouch-alert, .manual-note, .guide-note { border-color: #DCE6F5 !important; }
   </style>
 </head>
 <body>
@@ -262,7 +264,7 @@
 
     <!-- 원터치 메인 -->
     <section class="onetouch" id="onetouch" aria-label="홈 화면에 아이콘 추가">
-      <button type="button" class="btn-onetouch" id="btn-install">📲 홈 화면에 아이콘 추가하기</button>
+      <button type="button" class="btn-onetouch" id="btn-install"><svg class="btn-ico" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.4" width="11" height="19.2" rx="2.6" /><path d="M12 7.2v5.6" /><path d="M9.4 10.4 12 13l2.6-2.6" /></svg>홈 화면에 아이콘 추가하기</button>
       <p class="onetouch-sub" id="onetouch-sub">이 버튼 <b>한 번</b>이면 끝나요. 앱 설치가 아니라 홈 화면 바로가기(아이콘)를 만드는 거예요.</p>
       <p class="onetouch-alert" id="onetouch-alert" hidden></p>
     </section>
@@ -271,7 +273,7 @@
     <section class="onetouch" id="kakao-zone" aria-label="카톡 안내" hidden>
       <p class="kakao-note" id="kakao-note"></p>
       <a class="btn-onetouch" id="btn-chrome" href="#">1단계: 인터넷으로 열기</a>
-      <p class="onetouch-sub" id="kakao-sub">인터넷(삼성 인터넷·크롬)에서 열리면 <b>[📲 홈 화면에 아이콘 추가하기]</b> 버튼 하나로 끝나요.</p>
+      <p class="onetouch-sub" id="kakao-sub">인터넷(삼성 인터넷·크롬)에서 열리면 <b>[홈 화면에 아이콘 추가하기]</b> 버튼 하나로 끝나요.</p>
     </section>
 
     <!-- 수동 안내 (원터치가 안 될 때) -->
@@ -309,7 +311,7 @@
   <script>
     /* =========================================================
        쿠팡추천템 홈 화면 바로가기 안내
-       - 메인 동작: [📲 홈 화면에 아이콘 추가하기] 원터치(beforeinstallprompt)
+       - 메인 동작: [홈 화면에 아이콘 추가하기] 원터치(beforeinstallprompt)
        - 보조: 원터치가 안 되는 환경(iOS Safari 등)에서만 수동 메뉴 안내
        - 외부 스크립트/CDN/분석/쿠키/권한 요청 0건, 내부 참조는 모두 상대경로(./)
        ========================================================= */
@@ -631,7 +633,7 @@
         kakaoNote.innerHTML = KAKAO_NOTE[iosLike ? "ios" : "android"];
         kakaoSub.innerHTML = iosLike
           ? "인터넷(사파리)에서 열리면 아래 <b>2단계</b>만 그대로 눌러 주세요."
-          : "인터넷(삼성 인터넷·크롬)에서 열리면 <b>[📲 홈 화면에 아이콘 추가하기]</b> 버튼 하나로 끝나요.";
+          : "인터넷(삼성 인터넷·크롬)에서 열리면 <b>[홈 화면에 아이콘 추가하기]</b> 버튼 하나로 끝나요.";
         if (iosLike) {
           btnChrome.hidden = true;
           manualNote.innerHTML = MANUAL_NOTE.kakao;
