@@ -13,6 +13,8 @@
       }
     })();
   </script>
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>쿠팡추천템 · 홈 화면 바로가기</title>
   <meta name="description" content="카톡으로 받은 링크로 '쿠팡추천템' 홈 화면 아이콘을 버튼 한 번(원터치)으로 추가하는 안내. 앱 설치·파일 다운로드·권한 요청 없음." />
@@ -23,11 +25,21 @@
   <style>
     * { -webkit-tap-highlight-color: transparent; }
     [hidden] { display: none !important; }
-    html { background: #FFF9F0; }
+
+    /* ---------- 강제 다크모드 색상 반전 방지 ----------
+       삼성 인터넷·크롬의 '강제 다크모드'가 크림색 배경(#FFF9F0)을 어둡게,
+       에르메스 오렌지(#F37021)를 붉은색으로 뒤집지 않도록 라이트 전용으로 선언합니다.
+       (구형 브라우저는 light, 최신 브라우저는 light only 로 해석) */
+    :root, html, body {
+      color-scheme: light;       /* 폴백 */
+      color-scheme: only light;  /* 표준 표기 — 강제 다크 제외 */
+      color-scheme: light only;  /* 키워드 순서 무관, 동일 의미 */
+    }
+    html { background-color: #FFF9F0; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-      background: #FFF9F0;
+      background-color: #FFF9F0;
       color: #191f28;
       word-break: keep-all;
       overflow-wrap: break-word;
@@ -212,6 +224,25 @@
       .step-desc { font-size: 14.5px; }
       .btn-onetouch { font-size: 20px; padding: 23px 18px; }
     }
+
+    /* ---------- 브랜드 색 고정 (강제 다크·색상 반전 방지) ----------
+       다크모드 엔진이 색을 밀어넣어도 크림 배경과 에르메스 오렌지는 그대로 유지되도록
+       주요 배경/버튼/배지 색상을 명시적으로 고정합니다. */
+    html, body { background-color: #FFF9F0 !important; }
+    .assure, .kakao-note, .guide, .btn-main { background-color: #FFFFFF !important; }
+    .btn-onetouch {
+      background-color: #F37021 !important; color: #FFFFFF !important;
+      box-shadow: 0 10px 22px rgba(243, 112, 33, .30) !important;
+    }
+    .btn-onetouch:active { background-color: #D95F12 !important; }
+    .chip, .step-num, .step-btn {
+      background-color: #F37021 !important; color: #FFFFFF !important;
+    }
+    .assure-badge, .tab[aria-selected="true"], .step-title .key {
+      background-color: #FFF1E2 !important; color: #C0520A !important;
+    }
+    .onetouch-alert, .manual-note, .guide-note { background-color: #FFF8F0 !important; }
+    .tab { background-color: #FFFDFA !important; }
   </style>
 </head>
 <body>
@@ -331,9 +362,28 @@
         }, 1200);
       }
 
-      /* 홈 화면 아이콘으로 열렸으면(start_url ?start=1 또는 standalone) 안내 화면 없이 즉시 이동 */
+      /* 홈 화면 아이콘으로 열렸으면(start_url ?start=1 또는 standalone) 안내 화면 없이 바로 이동.
+         일반 방문에서는 절대 자동 이동하지 않습니다. */
       if (START || isStandalone) {
-        location.replace(TARGET);
+        if (isAndroid) {
+          if (isKakao) {
+            try { location.replace(kakaoExternalUrl()); } catch (e) { }
+            setTimeout(function () {
+              if (document.visibilityState === "visible") location.replace(TARGET);
+            }, 1500);
+          } else if (isStandalone) {
+            /* PWA 껍데기로 열린 경우에만 크롬 일반 탭으로 전환 */
+            location.replace(inpockIntent());
+            setTimeout(function () {
+              if (document.visibilityState === "visible") location.replace(TARGET);
+            }, 1500);
+          } else {
+            /* 삼성 인터넷 단축아이콘처럼 이미 일반 탭이면 바로 이동 */
+            location.replace(TARGET);
+          }
+        } else {
+          location.replace(TARGET);
+        }
         return;
       }
 
