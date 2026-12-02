@@ -112,6 +112,29 @@
       margin: 11px 2px 0; font-size: 13px; line-height: 1.55; color: var(--ink-3);
     }
     .onetouch-sub b { color: var(--accent-ink); font-weight: 800; }
+    .pc-check-tip {
+      margin: 12px 0 0;
+      background: #FFF7ED;
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      color: var(--accent-ink);
+    }
+    .pc-check-tip strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #C2410C;
+    }
+    .pc-check-tip span {
+      display: block;
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #431407;
+    }
     .onetouch-alert {
       margin: 12px 0 0; background: #FFFFFF; border: 1px dashed var(--line);
       border-radius: 12px; padding: 11px 13px; text-align: left;
@@ -286,6 +309,10 @@
     <section class="onetouch" id="onetouch" aria-label="홈 화면에 아이콘 추가">
       <button type="button" class="btn-onetouch" id="btn-install"><svg class="btn-ico" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.4" width="11" height="19.2" rx="2.6" /><path d="M12 7.2v5.6" /><path d="M9.4 10.4 12 13l2.6-2.6" /></svg>홈 화면에 아이콘 추가하기</button>
       <p class="onetouch-sub" id="onetouch-sub">이 버튼 <b>한 번</b>이면 끝나요. 앱 설치가 아니라 홈 화면 바로가기(아이콘)를 만드는 거예요.</p>
+      <div class="pc-check-tip" id="pc-check-tip" hidden>
+        <strong>☑ 꼭! [바탕 화면에 바로 가기 만들기]를 체크해 주세요!</strong>
+        <span>체크해야 컴퓨터 바탕화면에 아이콘이 바로 생깁니다.</span>
+      </div>
       <p class="onetouch-alert" id="onetouch-alert" hidden></p>
     </section>
 
@@ -509,6 +536,7 @@
       var onetouch = document.getElementById("onetouch");
       var installBtn = document.getElementById("btn-install");
       var installSub = document.getElementById("onetouch-sub");
+      var pcTip = document.getElementById("pc-check-tip");
       var alertEl = document.getElementById("onetouch-alert");
       var kakaoZone = document.getElementById("kakao-zone");
       var kakaoNote = document.getElementById("kakao-note");
@@ -524,6 +552,7 @@
 
       function render(key, kakao) {
         var g = GUIDES[key];
+        if (pcTip) pcTip.hidden = (key !== "windows_pc");
         chipEl.textContent = g.chip;
 
         var html = "";
